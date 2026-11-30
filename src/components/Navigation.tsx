@@ -97,14 +97,13 @@ export default function Navigation() {
             <Link href="/programs" className="nav-link flex items-center gap-1.5">หลักสูตร <ChevronDown size={14} /></Link>
             <div className="nav-dropdown left-0 w-72">{programs.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>
           </div>
-          <Link href="/#admissions" className="nav-link">รับสมัครนักศึกษา</Link>
           <div className="group relative">
             <Link href="/news" className="nav-link flex items-center gap-1.5">ข่าวและกิจกรรม <ChevronDown size={14} /></Link>
             <div className="nav-dropdown left-0 w-64">{newsLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>
           </div>
-          <Link href="/#research" className="nav-link">วิจัยและบริการวิชาการ</Link>
           <Link href="/#services" className="nav-link">บริการออนไลน์</Link>
           <Link href="/contact" className="nav-link">ติดต่อเรา</Link>
+          <Link href="/sitemap" className="nav-link ml-auto">Site Map</Link>
         </nav>
       </div>
 
@@ -114,11 +113,11 @@ export default function Navigation() {
           <Link href="/about/history" className="mobile-nav-link" onClick={() => setIsOpen(false)}>เกี่ยวกับคณะ</Link>
           <Link href="/programs" className="mobile-nav-link mt-1" onClick={() => setIsOpen(false)}>หลักสูตร</Link>
           <div className="grid grid-cols-2 gap-1 px-2">{programs.map(([label, href]) => <Link key={href} href={href} className="rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-sky-50" onClick={() => setIsOpen(false)}>{label}</Link>)}</div>
-          <Link href="/#admissions" className="mobile-nav-link" onClick={() => setIsOpen(false)}>รับสมัครนักศึกษา</Link>
           <Link href="/news" className="mobile-nav-link" onClick={() => setIsOpen(false)}>ข่าวและกิจกรรม</Link>
           <div className="grid grid-cols-2 gap-1 px-2">{newsLinks.slice(1).map(([label, href]) => <Link key={href} href={href} className="rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-sky-50" onClick={() => setIsOpen(false)}>{label}</Link>)}</div>
           <Link href="/#services" className="mobile-nav-link" onClick={() => setIsOpen(false)}>บริการออนไลน์</Link>
           <Link href="/contact" className="mobile-nav-link" onClick={() => setIsOpen(false)}>ติดต่อเรา</Link>
+          <Link href="/sitemap" className="mobile-nav-link" onClick={() => setIsOpen(false)}>Site Map</Link>
         </nav>
       </div>
     </header>
