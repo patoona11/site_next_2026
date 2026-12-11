@@ -15,8 +15,11 @@ try {
 }
 
 const nextConfig: NextConfig = {
+  basePath: "/itech27",
+  trailingSlash: true,
   output: "standalone",
   images: {
+    unoptimized: true,
     remotePatterns,
   },
 };
