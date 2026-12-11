@@ -88,6 +88,11 @@ export function isSameOrigin(request: NextRequest) {
   if (!origin) return true;
 
   const allowedOrigins = new Set([new URL(request.url).origin]);
+  const forwardedHost = request.headers.get("x-forwarded-host") || request.headers.get("host");
+  if (forwardedHost) {
+    allowedOrigins.add(`https://${forwardedHost}`);
+    allowedOrigins.add(`http://${forwardedHost}`);
+  }
   const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL;
   if (configuredUrl) {
     try {
