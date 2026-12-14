@@ -15,7 +15,7 @@ try {
 }
 
 const nextConfig: NextConfig = {
-  basePath: "/itech27",
+  basePath: "/home",
   trailingSlash: true,
   output: "standalone",
   images: {

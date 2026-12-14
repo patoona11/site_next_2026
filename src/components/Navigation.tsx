@@ -30,7 +30,7 @@ export default function Navigation() {
 
   useEffect(() => {
     let active = true;
-    fetch("/itech27/api/settings/", { cache: "no-store" })
+    fetch("/home/api/settings/", { cache: "no-store" })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("settings unavailable")))
       .then((data: { settings?: Partial<SiteSettings> }) => {
         if (active && data.settings) setSettings((current) => ({ ...current, ...data.settings }));

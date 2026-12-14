@@ -37,7 +37,7 @@ export default function SocialImportPanel({ onImported, onManualCreate, onOpenSe
 
   useEffect(() => {
     let active = true;
-    fetch("/itech27/api/admin/social-import/", { cache: "no-store" })
+    fetch("/home/api/admin/social-import/", { cache: "no-store" })
       .then(readResponse)
       .then((data) => { if (active) setStatus(data); })
       .catch((caught: Error) => { if (active) setError(caught.message); });
@@ -50,7 +50,7 @@ export default function SocialImportPanel({ onImported, onManualCreate, onOpenSe
     setMessage("");
     setError("");
     try {
-      const data = await readResponse(await fetch("/itech27/api/admin/social-import/", {
+      const data = await readResponse(await fetch("/home/api/admin/social-import/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "preview", source: selectedSource }),
@@ -70,7 +70,7 @@ export default function SocialImportPanel({ onImported, onManualCreate, onOpenSe
     setMessage("");
     setError("");
     try {
-      await readResponse(await fetch("/itech27/api/admin/social-import/", {
+      await readResponse(await fetch("/home/api/admin/social-import/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "import", source, itemId: item.id, category }),
@@ -93,7 +93,7 @@ export default function SocialImportPanel({ onImported, onManualCreate, onOpenSe
     try {
       const url = new URL(manualUrl);
       if (!["http:", "https:"].includes(url.protocol)) throw new Error("กรุณาวางลิงก์เว็บไซต์ที่ถูกต้อง");
-      const data = await readResponse(await fetch("/itech27/api/admin/social-import/", {
+      const data = await readResponse(await fetch("/home/api/admin/social-import/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "preview-url", url: url.toString() }),

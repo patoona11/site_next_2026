@@ -19,7 +19,7 @@ export default function AdminSettingsPanel() {
 
   useEffect(() => {
     let active = true;
-    fetch("/itech27/api/admin/settings/", { cache: "no-store" })
+    fetch("/home/api/admin/settings/", { cache: "no-store" })
       .then(readResponse)
       .then((data) => { if (active && data.settings) setSettings(data.settings); })
       .catch((caught: Error) => { if (active) setError(caught.message); })
@@ -37,7 +37,7 @@ export default function AdminSettingsPanel() {
     setMessage("");
     setError("");
     try {
-      const data = await readResponse(await fetch("/itech27/api/admin/settings/", {
+      const data = await readResponse(await fetch("/home/api/admin/settings/", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(settings),
