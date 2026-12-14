@@ -101,7 +101,7 @@ export default function Navigation() {
             <Link href="/news" className="nav-link flex items-center gap-1.5">ข่าวและกิจกรรม <ChevronDown size={14} /></Link>
             <div className="nav-dropdown left-0 w-64">{newsLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>
           </div>
-          <Link href="/#services" className="nav-link">บริการออนไลน์</Link>
+          <Link href="/external-links" className="nav-link">บริการออนไลน์</Link>
           <Link href="/contact" className="nav-link">ติดต่อเรา</Link>
           <Link href="/sitemap" className="nav-link ml-auto">Site Map</Link>
         </nav>
@@ -115,7 +115,7 @@ export default function Navigation() {
           <div className="grid grid-cols-2 gap-1 px-2">{programs.map(([label, href]) => <Link key={href} href={href} className="rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-sky-50" onClick={() => setIsOpen(false)}>{label}</Link>)}</div>
           <Link href="/news" className="mobile-nav-link" onClick={() => setIsOpen(false)}>ข่าวและกิจกรรม</Link>
           <div className="grid grid-cols-2 gap-1 px-2">{newsLinks.slice(1).map(([label, href]) => <Link key={href} href={href} className="rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-sky-50" onClick={() => setIsOpen(false)}>{label}</Link>)}</div>
-          <Link href="/#services" className="mobile-nav-link" onClick={() => setIsOpen(false)}>บริการออนไลน์</Link>
+          <Link href="/external-links" className="mobile-nav-link" onClick={() => setIsOpen(false)}>บริการออนไลน์</Link>
           <Link href="/contact" className="mobile-nav-link" onClick={() => setIsOpen(false)}>ติดต่อเรา</Link>
           <Link href="/sitemap" className="mobile-nav-link" onClick={() => setIsOpen(false)}>Site Map</Link>
         </nav>

@@ -30,7 +30,7 @@ export default async function Footer() {
 
           <div>
             <h3 className="footer-title">สำหรับผู้ใช้งาน</h3>
-            <div className="footer-links"><a href="https://reg.npu.ac.th" target="_blank" rel="noopener noreferrer">ระบบบริการการศึกษา</a><Link href="/news/jobs">ข่าวรับสมัครงาน</Link><Link href="/scholarships">ทุนการศึกษา</Link><Link href="/contact">ติดต่อเรา</Link></div>
+            <div className="footer-links"><a href="https://reg.npu.ac.th" target="_blank" rel="noopener noreferrer">ระบบบริการการศึกษา</a><Link href="/external-links">Link ระบบภายนอก</Link><Link href="/news/jobs">ข่าวรับสมัครงาน</Link><Link href="/scholarships">ทุนการศึกษา</Link><Link href="/contact">ติดต่อเรา</Link></div>
           </div>
 
           <div>
