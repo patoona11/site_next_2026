@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Cpu, Globe2, Mail, Menu, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Globe2, Mail, Menu, Phone, Search, X } from "lucide-react";
 import { defaultSiteSettings, type SiteSettings } from "@/lib/site-settings-types";
 
 const programs = [
@@ -58,8 +59,8 @@ export default function Navigation() {
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="กลับหน้าแรก">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[var(--color-academic-gold)] text-white shadow-lg shadow-sky-900/15 transition-transform group-hover:-translate-y-0.5 sm:h-16 sm:w-16">
-            <Cpu className="h-8 w-8" strokeWidth={1.7} />
+          <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white p-1.5 shadow-md ring-1 ring-slate-200/80 transition-transform group-hover:-translate-y-0.5 sm:h-16 sm:w-16">
+            <Image src="/npu-logo.png" alt="ตราสัญลักษณ์มหาวิทยาลัยนครพนม" width={48} height={64} className="h-full w-auto object-contain" priority />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-lg font-bold leading-tight text-[var(--color-academic-navy)] sm:text-2xl">{settings.facultyNameTh}</span>

@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Cpu, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import WeatherWidget from "./WeatherWidget";
 import { getSiteSettings } from "@/lib/site-settings-store";
 
@@ -13,7 +14,9 @@ export default async function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_0.75fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-3 text-white">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/10"><Cpu size={27} /></span>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white p-1.5 shadow-sm">
+                <Image src="/npu-logo.png" alt="ตราสัญลักษณ์มหาวิทยาลัยนครพนม" width={36} height={48} className="h-full w-auto object-contain" />
+              </span>
               <span><span className="block text-lg font-bold">{settings.facultyNameTh}</span><span className="text-xs tracking-wide text-slate-400">{settings.universityNameTh}</span></span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">{settings.tagline}</p>
