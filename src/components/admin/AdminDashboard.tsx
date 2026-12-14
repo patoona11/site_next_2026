@@ -54,13 +54,13 @@ export default function AdminDashboard() {
   const [statusFilter, setStatusFilter] = useState<"all" | ContentPost["status"]>("all");
 
   const loadPosts = useCallback(async () => {
-    const data = await responseData(await fetch("/itech27/api/admin/posts", { cache: "no-store" }));
+    const data = await responseData(await fetch("/itech27/api/admin/posts/", { cache: "no-store" }));
     setPosts(data.posts || []);
   }, []);
 
   useEffect(() => {
     let active = true;
-    fetch("/itech27/api/admin/auth", { cache: "no-store" })
+    fetch("/itech27/api/admin/auth/", { cache: "no-store" })
       .then(responseData)
       .then(async (data) => {
         if (!active) return;
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
     clearFeedback();
     setBusy(true);
     try {
-      await responseData(await fetch("/itech27/api/admin/auth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) }));
+      await responseData(await fetch("/itech27/api/admin/auth/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(credentials) }));
       setCredentials((current) => ({ ...current, password: "" }));
       setScreen("dashboard");
       await loadPosts();
@@ -153,7 +153,7 @@ export default function AdminDashboard() {
   }
 
   async function logout() {
-    await fetch("/itech27/api/admin/auth", { method: "DELETE" });
+    await fetch("/itech27/api/admin/auth/", { method: "DELETE" });
     setPosts([]);
     setScreen("login");
   }
@@ -164,7 +164,7 @@ export default function AdminDashboard() {
     setBusy(true);
     try {
       const method = editingId ? "PUT" : "POST";
-      const data = await responseData(await fetch("/itech27/api/admin/posts", {
+      const data = await responseData(await fetch("/itech27/api/admin/posts/", {
         method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, id: editingId || undefined }),
@@ -189,7 +189,7 @@ export default function AdminDashboard() {
     clearFeedback();
     setBusy(true);
     try {
-      await responseData(await fetch("/itech27/api/admin/posts", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: post.id }) }));
+      await responseData(await fetch("/itech27/api/admin/posts/", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: post.id }) }));
       await loadPosts();
       setMessage("ลบเนื้อหาแล้ว");
     } catch (caught) {
@@ -206,7 +206,7 @@ export default function AdminDashboard() {
     try {
       const upload = new FormData();
       upload.append("file", file);
-      const data = await responseData(await fetch("/itech27/api/admin/upload", { method: "POST", body: upload }));
+      const data = await responseData(await fetch("/itech27/api/admin/upload/", { method: "POST", body: upload }));
       setForm((current) => ({ ...current, image: data.url || "" }));
       setMessage("อัปโหลดภาพแล้ว");
     } catch (caught) {
