@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/content-store";
+import { getSiteBaseUrl } from "@/lib/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -24,10 +25,7 @@ const routes = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100")
-    .replace(/\/+$/, "")
-    .replace(/\/home$/, "");
-  const baseUrl = `${siteOrigin}/home`;
+  const baseUrl = getSiteBaseUrl();
   const lastModified = new Date();
   const publishedPosts = await getPublishedPosts();
 
