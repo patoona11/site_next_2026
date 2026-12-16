@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminRequest, isSameOrigin } from "@/lib/admin-auth";
-import { ensureSupabaseCmsBucket, getCmsBackend, getSupabaseCmsClient, getSupabaseStorageBucket } from "@/lib/supabase-server";
+import { ensureSupabaseCmsBucket, getSupabaseMediaClient, getSupabaseStorageBucket, usesSupabaseMediaStorage } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
 
@@ -37,10 +37,10 @@ export async function POST(request: NextRequest) {
 
   const fileName = `${Date.now()}-${randomUUID()}.${allowedTypes[file.type]}`;
 
-  if (getCmsBackend() === "supabase") {
+  if (usesSupabaseMediaStorage()) {
     try {
       await ensureSupabaseCmsBucket();
-      const client = getSupabaseCmsClient();
+      const client = getSupabaseMediaClient();
       const bucket = getSupabaseStorageBucket();
       const objectPath = `content/${fileName}`;
       const { data, error } = await client.storage.from(bucket).upload(objectPath, buffer, {

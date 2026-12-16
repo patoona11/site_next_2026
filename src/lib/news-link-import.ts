@@ -3,7 +3,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
-import { ensureSupabaseCmsBucket, getCmsBackend, getSupabaseCmsClient, getSupabaseStorageBucket } from "@/lib/supabase-server";
+import { ensureSupabaseCmsBucket, getSupabaseMediaClient, getSupabaseStorageBucket, usesSupabaseMediaStorage } from "@/lib/supabase-server";
 import type { NewsLinkPreview, SocialImportItem } from "@/lib/social-import-types";
 
 const maximumHtmlBytes = 2_000_000;
@@ -150,7 +150,7 @@ function validImageSignature(buffer: Buffer, type: string) {
 }
 
 export async function copyNewsImageToCms(imageUrl: string) {
-  if (!imageUrl || getCmsBackend() !== "supabase") return "";
+  if (!imageUrl || !usesSupabaseMediaStorage()) return "";
   try {
     const { response } = await fetchWithSafeRedirects(imageUrl, "image/jpeg,image/png,image/webp,image/gif");
     const type = (response.headers.get("content-type") || "").split(";", 1)[0].toLowerCase();
@@ -160,7 +160,7 @@ export async function copyNewsImageToCms(imageUrl: string) {
     const buffer = Buffer.from(await response.arrayBuffer());
     if (buffer.length <= 0 || buffer.length > maximumImageBytes || !validImageSignature(buffer, type)) return "";
     await ensureSupabaseCmsBucket();
-    const client = getSupabaseCmsClient();
+    const client = getSupabaseMediaClient();
     const bucket = getSupabaseStorageBucket();
     const objectPath = `imports/${Date.now()}-${randomUUID()}.${extension}`;
     const { data, error } = await client.storage.from(bucket).upload(objectPath, buffer, { cacheControl: "31536000", contentType: type, upsert: false });

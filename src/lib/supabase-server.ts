@@ -46,6 +46,10 @@ function supabaseSettings() {
   };
 }
 
+export function usesSupabaseMediaStorage() {
+  return process.env.CMS_MEDIA_BACKEND?.trim().toLowerCase() === "supabase" || getCmsBackend() === "supabase";
+}
+
 export function isSupabasePublicConfigured() {
   const { url, publishableKey } = supabaseSettings();
   return /^https:\/\//.test(url) && publishableKey.length > 20;
@@ -58,7 +62,15 @@ export function isSupabaseCmsConfigured() {
 
 export function getSupabaseCmsClient() {
   if (getCmsBackend() !== "supabase") throw new Error("CMS ไม่ได้ตั้งค่าให้ใช้ Supabase");
+  return getSupabaseServerClient();
+}
 
+export function getSupabaseMediaClient() {
+  if (!usesSupabaseMediaStorage()) throw new Error("ระบบรูปภาพไม่ได้ตั้งค่าให้ใช้ Supabase");
+  return getSupabaseServerClient();
+}
+
+function getSupabaseServerClient() {
   const { url, secretKey } = supabaseSettings();
   if (!url || !secretKey) {
     throw new Error("กรุณาตั้งค่า NEXT_PUBLIC_SUPABASE_URL และ SUPABASE_SECRET_KEY ก่อนใช้งาน Supabase");
@@ -113,10 +125,13 @@ export function getSupabaseStorageBucket() {
 }
 
 async function setupStorageBucket() {
-  const client = getSupabaseCmsClient();
+  const client = getSupabaseMediaClient();
   const bucket = getSupabaseStorageBucket();
   const { data, error } = await client.storage.getBucket(bucket);
-  if (data && !error) return;
+  if (data && !error) {
+    if (!data.public) throw new Error("Bucket สำหรับรูปข่าวต้องเปิดให้อ่านรูปผ่าน URL สาธารณะ");
+    return;
+  }
 
   const notFound = (error as { status?: number } | null)?.status === 404 || error?.message.toLowerCase().includes("not found") || error?.message.includes("404");
   if (error && !notFound) throw new Error(`ตรวจสอบ Supabase Storage ไม่สำเร็จ: ${error.message}`);
