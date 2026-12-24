@@ -163,11 +163,10 @@ export default function AdminDashboard() {
     clearFeedback();
     setBusy(true);
     try {
-      const method = editingId ? "PUT" : "POST";
       const data = await responseData(await fetch("/home/api/admin/posts/", {
-        method,
+        method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, id: editingId || undefined }),
+        body: JSON.stringify({ ...form, ...(editingId ? { id: editingId, action: "update" } : {}) }),
       }));
       await loadPosts();
       const savedStatus = data.post?.status || form.status;

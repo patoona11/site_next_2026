@@ -32,7 +32,15 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!await mutationAllowed(request)) return unauthorized();
   try {
-    const post = await createPost(validatePostInput(await request.json()));
+    const body = await request.json() as { action?: string; id?: string } & Record<string, unknown>;
+    if (body.action === "update") {
+      if (!body.id) throw new Error("ไม่พบรหัสเนื้อหา");
+      const post = await updatePost(body.id, validatePostInput(body));
+      revalidateNewsPages();
+      await sendContentWebhook("content.updated", post);
+      return NextResponse.json({ post });
+    }
+    const post = await createPost(validatePostInput(body));
     revalidateNewsPages();
     await sendContentWebhook("content.created", post);
     return NextResponse.json({ post }, { status: 201 });
