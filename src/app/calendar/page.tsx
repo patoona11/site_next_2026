@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CalendarDays, ExternalLink, MapPin } from "lucide-react";
 import InformationPageShell from "@/components/InformationPageShell";
 import { formatThaiDate, postHref } from "@/lib/cms-presenters";
@@ -80,11 +81,11 @@ export default async function CalendarPage() {
           <div className="mb-5 flex items-end justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-700">Upcoming events</p><h2 className="mt-1 text-2xl font-bold text-[var(--color-academic-navy)]">กิจกรรมสำคัญ</h2></div><span className="text-sm text-slate-400">{displayedEvents.length} รายการ</span></div>
           <div className="space-y-4">
             {displayedEvents.map((event) => (
-              <a key={event.title} href={event.href} target="_blank" rel="noopener noreferrer" className="group block rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+              <Link key={event.title} href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="group block rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
                 <div className="flex items-center gap-3"><span className={`h-2.5 w-2.5 rounded-full ${event.color}`} /><span className="text-sm font-semibold text-sky-800">{event.date}</span></div>
                 <h3 className="mt-3 font-bold leading-6 text-slate-900 transition group-hover:text-[var(--color-academic-navy)]">{event.title}</h3>
                 <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-500"><MapPin className="mt-1 h-4 w-4 shrink-0" />{event.location}</p>
-              </a>
+              </Link>
             ))}
           </div>
           <p className="mt-6 text-xs leading-6 text-slate-400">ข้อมูลกิจกรรมจากเว็บไซต์คณะเทคโนโลยีอุตสาหกรรมและคณะครุศาสตร์ มหาวิทยาลัยนครพนม ตรวจสอบรายละเอียดจากลิงก์ต้นทางก่อนเข้าร่วม</p>

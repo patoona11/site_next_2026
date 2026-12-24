@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Bell, CalendarDays, ChevronRight } from "lucide-react";
 import { formatThaiDate, postHref } from "@/lib/cms-presenters";
 import { getPublishedPosts } from "@/lib/content-store";
@@ -72,14 +73,14 @@ export default async function NewsSection() {
             <h2 className="section-title">ข่าวสารและกิจกรรม</h2>
             <p className="mt-2 max-w-2xl text-slate-500">ติดตามข่าวประชาสัมพันธ์ กิจกรรมนักศึกษา และความเคลื่อนไหวของคณะ</p>
           </div>
-          <a href="/news" className="hidden items-center gap-2 text-sm font-semibold text-[var(--color-academic-navy)] hover:text-[var(--color-academic-gold-dark)] sm:flex">ดูข่าวทั้งหมด <ArrowRight size={17} /></a>
+          <Link href="/news" className="hidden items-center gap-2 text-sm font-semibold text-[var(--color-academic-navy)] hover:text-[var(--color-academic-gold-dark)] sm:flex">ดูข่าวทั้งหมด <ArrowRight size={17} /></Link>
         </div>
 
         <div className="grid gap-8 xl:grid-cols-[1fr_360px]">
           <div className="grid gap-6 md:grid-cols-2">
             {newsItems.map((news, index) => (
               <article key={news.title} className={`group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${index === 0 ? "md:col-span-2" : ""}`}>
-                <a href={news.href} target={news.href.startsWith("http") ? "_blank" : undefined} rel={news.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full" aria-label={`อ่านข่าว: ${news.title}`}>
+                <Link href={news.href} target={news.href.startsWith("http") ? "_blank" : undefined} rel={news.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full" aria-label={`อ่านข่าว: ${news.title}`}>
                   <div className={`relative overflow-hidden ${index === 0 ? "h-72" : "h-52"}`}>
                     {news.image.startsWith("http") && news.isRss ? (
                       <div role="img" aria-label={news.title} className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105" style={{ backgroundImage: `url(${JSON.stringify(news.image)})` }} />
@@ -102,7 +103,7 @@ export default async function NewsSection() {
                       <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-academic-gold-dark)]">อ่านเพิ่มเติม <ChevronRight size={15} /></span>
                     </div>
                   )}
-                </a>
+                </Link>
               </article>
             ))}
           </div>
@@ -113,13 +114,13 @@ export default async function NewsSection() {
             </div>
             <div className="divide-y divide-white/10 px-6">
               {announcements.map(({ title, date, href }) => (
-                <a key={`${title}-${date}`} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} className="group block py-5">
+                <Link key={`${title}-${date}`} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} className="group block py-5">
                   <p className="text-xs text-[var(--color-academic-gold-light)]">{date}</p>
                   <p className="mt-2 leading-6 text-sky-50 transition group-hover:text-white">{title}</p>
-                </a>
+                </Link>
               ))}
             </div>
-            <a href="/news/announcements" className="flex items-center justify-center gap-2 bg-white/[0.08] px-6 py-4 text-sm font-semibold transition hover:bg-white/15">ดูประกาศทั้งหมด <ArrowRight size={16} /></a>
+            <Link href="/news/announcements" className="flex items-center justify-center gap-2 bg-white/[0.08] px-6 py-4 text-sm font-semibold transition hover:bg-white/15">ดูประกาศทั้งหมด <ArrowRight size={16} /></Link>
           </aside>
         </div>
         <p className="mt-6 text-right text-xs text-slate-400">{rssNewsItems.length > 0 ? "อัปเดตอัตโนมัติจาก Facebook RSS และระบบจัดการเนื้อหาของคณะ" : "ข้อมูลจากระบบจัดการเนื้อหาและเว็บไซต์เดิมของคณะเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยนครพนม"}</p>
